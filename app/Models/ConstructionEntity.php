@@ -9,6 +9,7 @@ class ConstructionEntity extends Model
 {
     protected $fillable = [
         'name',
+        'email',
         'bank_name',
         'cta_cte',
         'razon_social',

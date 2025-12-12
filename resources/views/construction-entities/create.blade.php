@@ -57,6 +57,23 @@
                         </div>
 
                         <div class="md:col-span-2">
+                            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Email
+                            </label>
+                            <input
+                                type="email"
+                                name="email"
+                                id="email"
+                                value="{{ old('email') }}"
+                                class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-800 dark:text-white"
+                                placeholder="correo@ejemplo.com"
+                            >
+                            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                                Se enviará una notificación a este email cuando se asigne un beneficiario
+                            </p>
+                        </div>
+
+                        <div class="md:col-span-2">
                             <label for="razon_social" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                                 Razón Social
                             </label>

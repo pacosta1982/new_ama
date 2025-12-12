@@ -31,6 +31,7 @@ class ConstructionEntityController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
+            'email' => 'nullable|email|max:255',
             'bank_name' => 'nullable|string|max:255',
             'cta_cte' => 'nullable|string|max:255',
             'razon_social' => 'nullable|string|max:255',
@@ -68,6 +69,7 @@ class ConstructionEntityController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
+            'email' => 'nullable|email|max:255',
             'bank_name' => 'nullable|string|max:255',
             'cta_cte' => 'nullable|string|max:255',
             'razon_social' => 'nullable|string|max:255',
