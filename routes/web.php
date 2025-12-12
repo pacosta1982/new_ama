@@ -16,6 +16,10 @@ Volt::route('users', 'users.index')
     ->middleware(['auth'])
     ->name('users.index');
 
+Volt::route('users/create', 'users.create')
+    ->middleware(['auth'])
+    ->name('users.create');
+
 Volt::route('users/{user}/edit', 'users.edit')
     ->middleware(['auth'])
     ->name('users.edit');
