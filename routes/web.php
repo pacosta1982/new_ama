@@ -140,6 +140,12 @@ Route::get('especificaciones-tecnicas/applicant/{applicant}/print', [App\Http\Co
     ->middleware(['auth'])
     ->name('especificaciones-tecnicas.print');
 
+// Diagnostico Técnico routes
+Route::middleware(['auth'])->prefix('diagnostico-tecnico')->name('diagnostico-tecnico.')->group(function () {
+    Route::get('/applicant/{applicant}', App\Livewire\DiagnosticoTecnico\Show::class)->name('show');
+    Route::get('/applicant/{applicant}/edit', App\Livewire\DiagnosticoTecnico\Edit::class)->name('edit');
+});
+
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');
 

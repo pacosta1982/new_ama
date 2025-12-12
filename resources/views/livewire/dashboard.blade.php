@@ -2,6 +2,7 @@
 
 use App\Models\FormularioInscripcion;
 use App\Models\Estado;
+use App\Models\ConstructionEntity;
 use Livewire\Volt\Component;
 use Illuminate\Support\Facades\DB;
 
@@ -82,6 +83,18 @@ new #[Layout('components.layouts.app'), Title('Dashboard')] class extends Compon
             ->where('postulante_ingreso', '>', 0)
             ->avg('postulante_ingreso');
 
+        // Construction Entities (ATC) with applicant count
+        $atcStats = ConstructionEntity::withCount('atcAssignments')
+            ->orderByDesc('atc_assignments_count')
+            ->get()
+            ->map(function ($entity) {
+                return [
+                    'id' => $entity->id,
+                    'name' => $entity->name,
+                    'count' => $entity->atc_assignments_count,
+                ];
+            });
+
         return [
             'totalApplicants' => $totalApplicants,
             'recentApplicants' => $recentApplicants,
@@ -93,6 +106,7 @@ new #[Layout('components.layouts.app'), Title('Dashboard')] class extends Compon
             'documentsComplete' => $documentsComplete,
             'recentByDay' => $recentByDay,
             'avgIncome' => $avgIncome,
+            'atcStats' => $atcStats,
         ];
     }
 }; ?>
@@ -259,6 +273,33 @@ new #[Layout('components.layouts.app'), Title('Dashboard')] class extends Compon
                     <p class="text-sm text-gray-500 dark:text-gray-400 text-center py-4">No municipality data available</p>
                 @endforelse
             </div>
+        </div>
+    </div>
+
+    <!-- Entidades Constructoras (ATC) -->
+    <div class="rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-zinc-900 p-6">
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Entidades Constructoras (ATC) by Applicants</h3>
+        <div class="space-y-3">
+            @php
+                $maxAtcCount = $atcStats->max('count') ?: 1;
+                $atcColors = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899', '#14B8A6', '#F97316'];
+            @endphp
+            @forelse($atcStats as $index => $atc)
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full" style="background-color: {{ $atcColors[$index % count($atcColors)] }}"></div>
+                            <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ $atc['name'] }}</span>
+                        </div>
+                        <span class="text-sm font-semibold text-gray-900 dark:text-white">{{ $atc['count'] }}</span>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                        <div class="h-2 rounded-full transition-all" style="width: {{ $atc['count'] > 0 ? ($atc['count'] / $maxAtcCount) * 100 : 0 }}%; background-color: {{ $atcColors[$index % count($atcColors)] }}"></div>
+                    </div>
+                </div>
+            @empty
+                <p class="text-sm text-gray-500 dark:text-gray-400 text-center py-4">No ATC assignments available</p>
+            @endforelse
         </div>
     </div>
 

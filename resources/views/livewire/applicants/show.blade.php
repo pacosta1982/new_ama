@@ -977,5 +977,78 @@ new #[Layout('components.layouts.app'), Title('View Applicant')] class extends C
                 @endif
             @endif
         </div>
+
+        <!-- Diagnostico Tecnico Section -->
+        <div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-zinc-900 p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Diagnóstico Técnico</h2>
+                @if(auth()->user()->hasRole('ATC'))
+                    <div class="flex gap-2">
+                        @if($applicant->diagnostico_tecnico)
+                            <a
+                                href="{{ route('diagnostico-tecnico.show', $applicant) }}"
+                                class="inline-flex items-center px-3 py-1.5 text-sm font-medium text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 bg-green-50 dark:bg-green-900/20 hover:bg-green-100 dark:hover:bg-green-900/30 rounded-lg transition-colors"
+                            >
+                                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                                Ver Diagnóstico
+                            </a>
+                        @endif
+                        <a
+                            href="{{ route('diagnostico-tecnico.edit', $applicant) }}"
+                            class="inline-flex items-center px-3 py-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/30 rounded-lg transition-colors"
+                        >
+                            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                            {{ $applicant->diagnostico_tecnico ? 'Editar' : 'Crear' }} Diagnóstico
+                        </a>
+                    </div>
+                @endif
+            </div>
+
+            @if($applicant->diagnostico_tecnico)
+                <div class="flex items-start p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
+                    <svg class="w-5 h-5 text-green-600 dark:text-green-400 mr-3 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between">
+                            <p class="text-sm font-semibold text-green-900 dark:text-green-200">
+                                Diagnóstico Técnico Completado
+                            </p>
+                            @if($applicant->diagnostico_tecnico_fecha)
+                                <span class="text-xs text-green-600 dark:text-green-400">
+                                    {{ $applicant->diagnostico_tecnico_fecha->format('d/m/Y H:i') }}
+                                </span>
+                            @endif
+                        </div>
+                        <p class="text-xs text-green-700 dark:text-green-300 mt-1">
+                            El diagnóstico técnico ha sido registrado. Haz clic en "Ver Diagnóstico" para visualizarlo o "Editar Diagnóstico" para modificarlo.
+                        </p>
+                    </div>
+                </div>
+            @else
+                <div class="flex items-start p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+                    <svg class="w-5 h-5 text-gray-400 mr-3 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
+                            No hay diagnóstico técnico registrado
+                        </p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                            @if(auth()->user()->hasRole('ATC'))
+                                Haz clic en "Crear Diagnóstico" para redactar el diagnóstico técnico del beneficiario
+                            @else
+                                El diagnóstico técnico será agregado por el personal de ATC
+                            @endif
+                        </p>
+                    </div>
+                </div>
+            @endif
+        </div>
     </div>
 </div>

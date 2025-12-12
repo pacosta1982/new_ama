@@ -83,10 +83,14 @@ class FormularioInscripcion extends Model
         // Mejoras
         'mejoras',
         'observaciones',
+        // Diagnostico Tecnico
+        'diagnostico_tecnico',
+        'diagnostico_tecnico_fecha',
     ];
 
     protected $casts = [
         'fecha_envio' => 'datetime',
+        'diagnostico_tecnico_fecha' => 'datetime',
         'postulante_fecha_nacimiento' => 'date',
         'postulante_edad' => 'integer',
         'postulante_ingreso' => 'decimal:2',
